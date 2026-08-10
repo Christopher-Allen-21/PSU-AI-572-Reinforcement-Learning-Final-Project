@@ -21,11 +21,25 @@ By leveraging the principles and techniques of Reinforcement Learning (RL) that 
 - The initial state is randomly generated with the passenger located outside of the taxi and not at the destination. The location of the taxi can be anywhere on the grid.
 - The goal of the game is to move the taxi to the passenger’s current location, pick the passenger up, then drop off the passenger at the destination. Once the drop off at the right destination is complete, the game reaches terminal state.
 - Will be using 300 step limit for each game
-- **Rewards**:
+- Rewards:
   - **-1**: per step unless another reward is triggered
   - **+20**: pickup/drop off passenger correctly
   - **-10**: pickup/drop off passenger at wrong location
 
+**Algorithms to Compare**
+- Will be playing the Taxi Game using 3 different reinforcement learning Algorithms
+  - Q-Learning
+  - Q Actor Critic
+  - Dyna-Q
+- Each algorithm will be run multiple times with different hyper-tuned parameters.
+- From there, the best result (determined by the greatest average cumulative reward) will be selected for that algorithm
+- The best results for each algorithm will be plotted together on the same graphs for the below performance related metrics
+  - Average Cumulative Reward
+  - Learning Curve
+  - Average Steps per Episode
+  - Success Rate
+  - Illegal Pickup/Dropoff Rate
+  - Training Time 
 
 ## To run locally
 ```bash

@@ -5,11 +5,11 @@ import gymnasium as gym
 import matplotlib.pyplot as plt
 
 ENV_NAME = "Taxi-v4"
-TRAIN_EPISODES = 3000
-EVAL_EPISODES = 300
-MAX_STEPS = 200
-ROLLING_WINDOW = 100
-SEED = 42
+TRAIN_EPISODES = 3000 # number of episodes to train the agent
+EVAL_EPISODES = 300 # number of episodes to evaluate the agent
+MAX_STEPS = 300 # maximum number of steps per episode
+ROLLING_WINDOW = 100 # number of episodes to calculate the rolling average for metrics
+SEED = 42 # using same seed so that different hyperparameter sets can be compared fairly
 
 
 def moving_average(values, window=ROLLING_WINDOW):

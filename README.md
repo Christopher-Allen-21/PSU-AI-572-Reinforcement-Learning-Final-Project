@@ -73,21 +73,45 @@ python /Users/christopherallen/Desktop/Projects/ai-572-final-project/app.py
 ## Execution/Visualization
 
 ### Q-Learning
-- 
+- Performed hyper-parameter tuning for learning rate (alpha), discount factor (gamma), and epsilon decay rate
+- Hyper-parameter Combinations
+  - Alpha: [0.1, 0.3, 0.5]
+  - Gamma: [0.90, 0.95, 0.99]
+  - Epsilon Decay Rate: [0.995, 0.999]
 
 ### Q Actor-Critic
-- 
+- Performed hyper-parameter tuning for actor/critic learning rate (alpha), discount factor (gamma), and epsilon decay rate
+- Hyper-parameter Combinations
+  - Actor Alpha: [0.01, 0.03]
+  - Critic Alpha: [0.1, 0.3]
+  - Gamma: [0.95, 0.99]
+  - Epsilon Decay Rate: [0.995, 0.999]
 
 ### Dyna-Q (DNQ)
+- Performed hyper-parameter tuning for learning rate (alpha), discount factor (gamma), epsilon decay rate, and planning steps (number of learning updates that occur after each real environment interaction)
+- Hyper-parameter Combinations
+  - Alpha: [0.1, 0.3]
+  - Gamma: [0.95, 0.99]
+  - Epsilon Decay Rate: [0.995, 0.999]
+  - Planning Steps: [5, 20]
 
 ## Algorithm Best Run Comparison
-- <img width="361" height="600" alt="Screenshot 2026-08-10 at 3 58 42 PM" src="https://github.com/user-attachments/assets/b3f03703-e723-4109-8c54-aff78e123d87" />
-- <img width="998" height="657" alt="Screenshot 2026-08-10 at 3 52 16 PM" src="https://github.com/user-attachments/assets/6e5916ec-df6d-4f02-ab04-07096b420c02" />
-- <img width="997" height="658" alt="Screenshot 2026-08-10 at 3 52 34 PM" src="https://github.com/user-attachments/assets/b10fe0a3-3676-4a42-a848-1861066125dd" />
-- <img width="996" height="661" alt="Screenshot 2026-08-10 at 3 52 36 PM" src="https://github.com/user-attachments/assets/450b48c8-2fd5-42d8-adb8-b390783478bc" />
-- <img width="997" height="663" alt="Screenshot 2026-08-10 at 3 52 50 PM" src="https://github.com/user-attachments/assets/0008e48e-63f9-4802-b0ef-20fbbe3ed6a6" />
-- <img width="1000" height="664" alt="Screenshot 2026-08-10 at 3 52 58 PM" src="https://github.com/user-attachments/assets/03412e0d-7c34-4406-ae86-f968e75ff333" />
-- <img width="799" height="658" alt="Screenshot 2026-08-10 at 3 53 06 PM" src="https://github.com/user-attachments/assets/17d5a579-0625-4336-a0eb-dc374cfcfd7b" />
+- <img width="1053" height="908" alt="Screenshot 2026-08-10 at 5 05 52 PM" src="https://github.com/user-attachments/assets/5f8caf85-e23f-4746-9cb5-7c950950d2e2" />
+- <img width="359" height="598" alt="Screenshot 2026-08-10 at 5 06 02 PM" src="https://github.com/user-attachments/assets/375352f2-663f-4b29-ae97-65479dd37d7d" />
+- <img width="998" height="599" alt="Screenshot 2026-08-10 at 5 04 29 PM" src="https://github.com/user-attachments/assets/97cae9f6-02b9-43c6-8571-9cb81ef041d0" />
+- <img width="998" height="598" alt="Screenshot 2026-08-10 at 5 04 40 PM" src="https://github.com/user-attachments/assets/e77b898f-cad1-4102-b517-f5987485a492" />
+- <img width="999" height="594" alt="Screenshot 2026-08-10 at 5 04 54 PM" src="https://github.com/user-attachments/assets/c387e730-15a2-40f6-91f7-b56c73badbb3" />
+- <img width="997" height="597" alt="Screenshot 2026-08-10 at 5 05 02 PM" src="https://github.com/user-attachments/assets/6d668a7d-492d-4a4d-bd31-cc83bea632ed" />
+- <img width="996" height="597" alt="Screenshot 2026-08-10 at 5 05 11 PM" src="https://github.com/user-attachments/assets/d8c92514-78dc-48e6-bf1d-06ebc2ac22d3" />
+- <img width="798" height="597" alt="Screenshot 2026-08-10 at 5 05 20 PM" src="https://github.com/user-attachments/assets/6ab652e6-b902-4387-b4f8-094ab7e47c2f" />
+
+
+
+
+
+
+
+
 
 
 

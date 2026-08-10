@@ -7,6 +7,25 @@ By leveraging the principles and techniques of Reinforcement Learning (RL) that 
 - Develop the Python scripts, execute them, and document the results. Python script should be submitted as a Jupyter notebook file.
 - Finalize the project report and create a 20-minute video presentation
 
+**Research Goal**
+- The goal of this project is to design and implement the Taxi Game utilizing the Gymnasium environment to benchmark the performance of different Reinforcement Learning algorithms in solving a discrete grid-world problem.
+
+**Business Goal**
+- The Taxi Game is a simplified version of real-world applications like Uber or Lyft. The business goal of this project is to determine the most effective solution to reduce operational costs and improve customer experience by maximizing operational efficiency and minimizing routing failures.
+
+**Taxi Game Environment**
+- Taxi is a grid world-based game in Gymnasium. In this game, the taxi navigates through the 5x5 discrete grid map bounded by walls to pick up and drop off a passenger. The pick-up and drop-off locations are designated at four locations Red, Green, Yellow, and Blue.
+- In this game, the taxi is the agent. It will learn and navigate the route, pick up, and drop off the passenger at the correct location.
+- The taxi has 6 available actions: move down, move up, move right, move left, pickup passenger, drop off passenger 
+- The state space represents the position of the taxi, the passenger location, and the destination location. There are 25 possible locations for the taxi (5x5 grid), 5 possible locations for the passenger (including 4 destinations and when the passenger is inside the taxi), and 4 destinations. Together, they form 500 states.
+- The initial state is randomly generated with the passenger located outside of the taxi and not at the destination. The location of the taxi can be anywhere on the grid.
+- The goal of the game is to move the taxi to the passenger’s current location, pick the passenger up, then drop off the passenger at the destination. Once the drop off at the right destination is complete, the game reaches terminal state.
+- Will be using 300 step limit for each game
+- **Rewards**:
+  - **-1**: per step unless another reward is triggered
+  - **+20**: pickup/drop off passenger correctly
+  - **-10**: pickup/drop off passenger at wrong location
+
 
 ## To run locally
 ```bash

@@ -5,6 +5,7 @@ By leveraging the principles and techniques of Reinforcement Learning (RL) that 
 - Discuss the mathematical foundations and the algorithm(s) that will be used to address the research/business goal.  (Also, discuss the dataset(s) used if any).
 - Discuss how you plan to evaluate the performance of the algorithm.
 - Develop the Python scripts, execute them, and document the results. Python script should be submitted as a Jupyter notebook file.
+- [AI 572 - Final Project.pdf](https://github.com/user-attachments/files/30917038/AI.572.-.Final.Project.pdf)
 
 
 **Research Goal**

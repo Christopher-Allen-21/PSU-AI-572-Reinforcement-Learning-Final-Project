@@ -9,18 +9,35 @@ By leveraging the principles and techniques of Reinforcement Learning (RL) that 
 
 
 ## To run locally
-- python3 -m venv venv
-- source venv/bin/activate
-- pip install -r requirements.txt
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
   
-- python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/q-learning.py
-- python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/q-actor-critic.py
-- python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/dqn.py
+```bash
+python /Users/christopherallen/Desktop/Projects/ai-572-final-project/q-learning.py
+```
+
+```bash
+python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/q-actor-critic.py
+```
+
+```bash
+python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/dqn.py
+```
 
 
 ## Execution/Visualization
 
+### Q-Learning
+- 
 
+### Q Actor-Critic
+- 
+
+### Dyna-Q (DNQ)
+- 
 
 
 

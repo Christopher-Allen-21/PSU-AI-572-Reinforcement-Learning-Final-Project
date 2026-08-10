@@ -49,6 +49,7 @@ def tune_q_learning():
 
     best_score = -np.inf
     best_result = None
+    training_time_list = []
 
     combinations = list(itertools.product(
         parameter_grid["alpha"],
@@ -59,11 +60,6 @@ def tune_q_learning():
     print("\n================ Q-LEARNING ================\n")
 
     for i, (alpha, gamma, epsilon_decay) in enumerate(combinations, start=1):
-        print(
-            f"Testing {i}/{len(combinations)}: "
-            f"alpha={alpha}, gamma={gamma}, "
-            f"epsilon_decay={epsilon_decay}"
-        )
 
         q_table, history, training_time = q_learning.train_q_learning(
             alpha=alpha,
@@ -77,11 +73,14 @@ def tune_q_learning():
             lambda state: int(np.argmax(q_table[state]))
         )
 
-        score = (
-            metrics["average_cumulative_reward"]
-            + metrics["success_rate"]
-            - metrics["average_steps_success"]
-            - metrics["illegal_rate"]
+        score = metrics["average_cumulative_reward"]
+        training_time_list.append(training_time)
+
+        print(
+            f"Testing {i}/{len(combinations)}: "
+            f"alpha={alpha}, gamma={gamma}, "
+            f"epsilon_decay={epsilon_decay}, "
+            f"Score: {score:.2f}, "
         )
 
         if score > best_score:
@@ -90,7 +89,6 @@ def tune_q_learning():
             best_result = {
                 "algorithm": "Q-Learning",
                 "history": history,
-                "training_time": training_time,
                 "metrics": metrics,
                 "parameters": {
                     "alpha": alpha,
@@ -98,6 +96,15 @@ def tune_q_learning():
                     "epsilon_decay": epsilon_decay
                 }
             }
+
+    best_result["avg_training_time"] = np.mean(training_time_list)
+
+    print(
+        f"Best Parameter Results: "
+        f"alpha={best_result['parameters']['alpha']}, gamma={best_result['parameters']['gamma']}, "
+        f"epsilon_decay={best_result['parameters']['epsilon_decay']}, "
+        f"Score: {best_score:.2f}, "
+    )
 
     return best_result
 
@@ -112,6 +119,7 @@ def tune_q_actor_critic():
 
     best_score = -np.inf
     best_result = None
+    training_time_list = []
 
     combinations = list(itertools.product(
         parameter_grid["actor_alpha"],
@@ -122,20 +130,7 @@ def tune_q_actor_critic():
 
     print("\n============= Q ACTOR-CRITIC =============\n")
 
-    for i, (
-        actor_alpha,
-        critic_alpha,
-        gamma,
-        epsilon_decay
-    ) in enumerate(combinations, start=1):
-
-        print(
-            f"Testing {i}/{len(combinations)}: "
-            f"actor_alpha={actor_alpha}, "
-            f"critic_alpha={critic_alpha}, "
-            f"gamma={gamma}, "
-            f"epsilon_decay={epsilon_decay}"
-        )
+    for i, (actor_alpha, critic_alpha, gamma, epsilon_decay) in enumerate(combinations, start=1):
 
         actor, q_values, history, training_time = (
             q_actor_critic.train_q_actor_critic(
@@ -154,11 +149,16 @@ def tune_q_actor_critic():
             )
         )
 
-        score = (
-            metrics["average_cumulative_reward"]
-            + metrics["success_rate"]
-            - metrics["average_steps_success"]
-            - metrics["illegal_rate"]
+        score = metrics["average_cumulative_reward"]
+        training_time_list.append(training_time)
+
+        print(
+            f"Testing {i}/{len(combinations)}: "
+            f"actor_alpha={actor_alpha}, "
+            f"critic_alpha={critic_alpha}, "
+            f"gamma={gamma}, "
+            f"epsilon_decay={epsilon_decay}, "
+            f"Score: {score:.2f}, "
         )
 
         if score > best_score:
@@ -167,7 +167,6 @@ def tune_q_actor_critic():
             best_result = {
                 "algorithm": "Q Actor-Critic",
                 "history": history,
-                "training_time": training_time,
                 "metrics": metrics,
                 "parameters": {
                     "actor_alpha": actor_alpha,
@@ -176,6 +175,15 @@ def tune_q_actor_critic():
                     "epsilon_decay": epsilon_decay
                 }
             }
+
+    best_result["avg_training_time"] = np.mean(training_time_list)
+
+    print(
+        f"Best Parameter Results: "
+        f"actor_alpha={best_result['parameters']['actor_alpha']}, critic_alpha={best_result['parameters']['critic_alpha']}, "
+        f"gamma={best_result['parameters']['gamma']}, epsilon_decay={best_result['parameters']['epsilon_decay']}, "
+        f"Score: {best_score:.2f}, "
+    )
 
     return best_result
 
@@ -190,6 +198,7 @@ def tune_dyna_q():
 
     best_score = -np.inf
     best_result = None
+    training_time_list = []
 
     combinations = list(itertools.product(
         parameter_grid["alpha"],
@@ -200,19 +209,7 @@ def tune_dyna_q():
 
     print("\n================= DYNA-Q =================\n")
 
-    for i, (
-        alpha,
-        gamma,
-        epsilon_decay,
-        planning_steps
-    ) in enumerate(combinations, start=1):
-
-        print(
-            f"Testing {i}/{len(combinations)}: "
-            f"alpha={alpha}, gamma={gamma}, "
-            f"epsilon_decay={epsilon_decay}, "
-            f"planning_steps={planning_steps}"
-        )
+    for i, (alpha, gamma, epsilon_decay, planning_steps) in enumerate(combinations, start=1):
 
         q_table, history, training_time = dyna_q.train_dyna_q(
             alpha=alpha,
@@ -227,11 +224,15 @@ def tune_dyna_q():
             lambda state: int(np.argmax(q_table[state]))
         )
 
-        score = (
-            metrics["average_cumulative_reward"]
-            + metrics["success_rate"]
-            - metrics["average_steps_success"]
-            - metrics["illegal_rate"]
+        score = metrics["average_cumulative_reward"]
+        training_time_list.append(training_time)
+
+        print(
+            f"Testing {i}/{len(combinations)}: "
+            f"alpha={alpha}, gamma={gamma}, "
+            f"epsilon_decay={epsilon_decay}, "
+            f"planning_steps={planning_steps}, "
+            f"Score: {score:.2f}, "
         )
 
         if score > best_score:
@@ -240,7 +241,6 @@ def tune_dyna_q():
             best_result = {
                 "algorithm": "Dyna-Q",
                 "history": history,
-                "training_time": training_time,
                 "metrics": metrics,
                 "parameters": {
                     "alpha": alpha,
@@ -249,6 +249,15 @@ def tune_dyna_q():
                     "planning_steps": planning_steps
                 }
             }
+
+    best_result["avg_training_time"] = np.mean(training_time_list)
+
+    print(
+        f"Best Parameter Results: "
+        f"alpha={best_result['parameters']['alpha']}, gamma={best_result['parameters']['gamma']}, "
+        f"epsilon_decay={best_result['parameters']['epsilon_decay']}, planning_steps={best_result['parameters']['planning_steps']}, "
+        f"Score: {best_score:.2f}, "
+    )
 
     return best_result
 
@@ -413,7 +422,7 @@ def plot_training_time(results):
     ]
 
     training_times = [
-        result["training_time"]
+        result["avg_training_time"]
         for result in results
     ]
 
@@ -423,7 +432,7 @@ def plot_training_time(results):
         training_times
     )
 
-    plt.title("Training Time")
+    plt.title("Avg Training Time")
     plt.xlabel("Algorithm")
     plt.ylabel("Training Time (seconds)")
     plt.grid(axis="y", alpha=0.3)
@@ -460,8 +469,8 @@ def print_results(results):
             f"{result['metrics']['illegal_rate']:.2f}%"
         )
         print(
-            f"  Training Time: "
-            f"{result['training_time']:.2f} seconds"
+            f"  Avg Training Time: "
+            f"{result['avg_training_time']:.2f} seconds"
         )
         print()
 

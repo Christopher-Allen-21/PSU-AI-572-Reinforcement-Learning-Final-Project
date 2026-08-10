@@ -20,11 +20,15 @@ python /Users/christopherallen/Desktop/Projects/ai-572-final-project/q-learning.
 ```
 
 ```bash
-python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/q-actor-critic.py
+python /Users/christopherallen/Desktop/Projects/ai-572-final-project/q-actor-critic.py
 ```
 
 ```bash
-python /Users/christopherallen/Desktop/Projects/psu-ai-final-project/dqn.py
+python /Users/christopherallen/Desktop/Projects/ai-572-final-project/dnq.py
+```
+
+```bash
+python /Users/christopherallen/Desktop/Projects/ai-572-final-project/app.py
 ```
 
 

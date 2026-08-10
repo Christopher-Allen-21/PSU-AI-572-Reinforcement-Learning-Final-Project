@@ -201,9 +201,9 @@ def main():
     np.random.seed(SEED)
 
     parameter_grid = {
-        "alpha": [0.1, 0.3, 0.5],
-        "gamma": [0.90, 0.95, 0.99],
-        "epsilon_decay": [0.995, 0.999],
+        "alpha": [0.1, 0.3, 0.5], # learning rate
+        "gamma": [0.90, 0.95, 0.99], # discount factor
+        "epsilon_decay": [0.995, 0.999], # epsilon decay rate
     }
 
     tuning_results = []
@@ -231,12 +231,7 @@ def main():
         )
 
         metrics = evaluate_policy(lambda state: int(np.argmax(q_table[state])))
-        score = (
-            metrics["average_cumulative_reward"]
-            + metrics["success_rate"]
-            - metrics["average_steps_success"]
-            - metrics["illegal_rate"]
-        )
+        score = metrics["average_cumulative_reward"]
 
         label = f"a={alpha}, g={gamma}, ed={epsilon_decay}"
         result = {

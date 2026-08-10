@@ -261,12 +261,7 @@ def main():
         )
 
         metrics = evaluate_policy(lambda state: int(np.argmax(q_table[state])))
-        score = (
-            metrics["average_cumulative_reward"]
-            + metrics["success_rate"]
-            - metrics["average_steps_success"]
-            - metrics["illegal_rate"]
-        )
+        score = metrics["average_cumulative_reward"]
 
         label = f"a={alpha}, g={gamma}, ed={epsilon_decay}, p={planning_steps}"
         tuning_results.append({

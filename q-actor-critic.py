@@ -260,12 +260,7 @@ def main():
             lambda state: int(np.argmax(softmax(actor[state])))
         )
 
-        score = (
-            metrics["average_cumulative_reward"]
-            + metrics["success_rate"]
-            - metrics["average_steps_success"]
-            - metrics["illegal_rate"]
-        )
+        score = metrics["average_cumulative_reward"]
 
         label = f"aa={actor_alpha}, ca={critic_alpha}, g={gamma}, ed={epsilon_decay}"
         tuning_results.append({

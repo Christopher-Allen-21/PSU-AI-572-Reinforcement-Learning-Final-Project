@@ -16,24 +16,28 @@ By leveraging the principles and techniques of Reinforcement Learning (RL) that 
 **Taxi Game Environment**
 - Taxi is a grid world-based game in Gymnasium. In this game, the taxi navigates through the 5x5 discrete grid map bounded by walls to pick up and drop off a passenger. The pick-up and drop-off locations are designated at four locations Red, Green, Yellow, and Blue.
 - In this game, the taxi is the agent. It will learn and navigate the route, pick up, and drop off the passenger at the correct location.
-- The taxi has 6 available actions: move down, move up, move right, move left, pickup passenger, drop off passenger 
+- The taxi has 6 available actions: move down, move up, move right, move left, pickup passenger, drop off passenger.
 - The state space represents the position of the taxi, the passenger location, and the destination location. There are 25 possible locations for the taxi (5x5 grid), 5 possible locations for the passenger (including 4 destinations and when the passenger is inside the taxi), and 4 destinations. Together, they form 500 states.
 - The initial state is randomly generated with the passenger located outside of the taxi and not at the destination. The location of the taxi can be anywhere on the grid.
 - The goal of the game is to move the taxi to the passenger’s current location, pick the passenger up, then drop off the passenger at the destination. Once the drop off at the right destination is complete, the game reaches terminal state.
-- Will be using 300 step limit for each game
+- Will be using 300 step limit for each game.
 - Rewards:
   - **-1**: per step unless another reward is triggered
   - **+20**: pickup/drop off passenger correctly
   - **-10**: pickup/drop off passenger at wrong location
 
 **Algorithms to Compare**
-- Will be playing the Taxi Game using 3 different reinforcement learning Algorithms
+- Will be playing the Taxi Game using 3 different reinforcement learning Algorithms:
   - Q-Learning
   - Q Actor Critic
   - Dyna-Q
-- Each algorithm will be run multiple times with different hyper-tuned parameters.
-- From there, the best result (determined by the greatest average cumulative reward) will be selected for that algorithm
-- The best results for each algorithm will be plotted together on the same graphs for the below performance related metrics
+- Each algorithm will be run multiple times with different hyper-tuned parameters:
+  - Learning Rate
+  - Discount Factor
+  - Epsilon Decay Rate
+  - Planning Steps (Dyna-Q only)
+- From there, the best result (determined by the greatest average cumulative reward) will be selected for that algorithm.
+- The best results for each algorithm will be plotted together on the same graphs for the below performance related metrics:
   - Average Cumulative Reward
   - Learning Curve
   - Average Steps per Episode

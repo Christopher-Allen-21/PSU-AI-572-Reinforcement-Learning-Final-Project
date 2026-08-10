@@ -223,10 +223,10 @@ def main():
     np.random.seed(SEED)
 
     parameter_grid = {
-        "actor_alpha": [0.01, 0.03],
-        "critic_alpha": [0.1, 0.3],
-        "gamma": [0.95, 0.99],
-        "epsilon_decay": [0.995, 0.999],
+        "actor_alpha": [0.01, 0.03], # actor learning rate
+        "critic_alpha": [0.1, 0.3], # critic learning rate
+        "gamma": [0.95, 0.99], # discount factor
+        "epsilon_decay": [0.995, 0.999], # epsilon decay rate
     }
 
     tuning_results = []

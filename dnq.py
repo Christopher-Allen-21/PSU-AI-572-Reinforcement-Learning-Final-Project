@@ -227,10 +227,10 @@ def main():
     np.random.seed(SEED)
 
     parameter_grid = {
-        "alpha": [0.1, 0.3],
-        "gamma": [0.95, 0.99],
-        "epsilon_decay": [0.995, 0.999],
-        "planning_steps": [5, 20],
+        "alpha": [0.1, 0.3], # learning rate
+        "gamma": [0.95, 0.99], # discount factor
+        "epsilon_decay": [0.995, 0.999], # epsilon decay rate
+        "planning_steps": [5, 20], # number of learning updates that occur after each real environment interaction
     }
 
     tuning_results = []

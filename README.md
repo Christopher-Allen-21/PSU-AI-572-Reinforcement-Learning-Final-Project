@@ -1,4 +1,4 @@
-# PSU AI-572 Final Project
+# PSU AI-572 Reinforcement Learning - Final Project
 
 By leveraging the principles and techniques of Reinforcement Learning (RL) that you learn in this course, you will be able to perform the following:
 - Define the research/business goal.
